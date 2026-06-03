@@ -1,0 +1,578 @@
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0eeeb;
+  --bg2:#e8e6e2;
+  --bg3:#dedad5;
+  --white:#faf9f7;
+  --black:#111110;
+  --ink:#3a3835;
+  --mid:#8a8880;
+  --border:#d8d5d0;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Helvetica Neue',Helvetica,Arial,sans-serif;
+  --nav-h:56px;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);background:var(--bg);color:var(--black);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+
+/* ── LANDING ── */
+#landing{
+  position:relative;
+  width:100%;
+  height:100svh;
+  min-height:600px;
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  overflow:hidden;
+}
+#landing.exit{animation:landingExit 1s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes landingExit{
+  0%{opacity:1;transform:scale(1)}
+  100%{opacity:0;transform:scale(1.04)}
+}
+
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:#1c1a18;
+  overflow:hidden;
+}
+.hero-bg-img{
+  width:100%;height:100%;object-fit:cover;
+  opacity:0.7;
+  animation:slowZoom 12s ease forwards;
+}
+@keyframes slowZoom{
+  from{transform:scale(1.06)}
+  to{transform:scale(1)}
+}
+.hero-bg-placeholder{
+  width:100%;height:100%;
+  background:linear-gradient(160deg,#1c1a17 0%,#252220 40%,#1a1815 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+}
+.hero-bg-placeholder span{
+  font-family:var(--serif);font-style:italic;
+  font-size:13px;color:rgba(255,255,255,0.18);letter-spacing:0.06em;
+}
+.hero-bg-placeholder code{
+  font-size:11px;color:rgba(255,255,255,0.1);letter-spacing:0.04em;
+  font-family:monospace;
+}
+
+.hero-vignette{
+  position:absolute;inset:0;z-index:1;
+  background:radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.45) 100%);
+  pointer-events:none;
+}
+.hero-bottom-fade{
+  position:absolute;bottom:0;left:0;right:0;height:200px;z-index:1;
+  background:linear-gradient(to bottom,transparent,rgba(0,0,0,0.4));
+  pointer-events:none;
+}
+
+.hero-content{
+  position:relative;z-index:2;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;
+  padding:0 24px;
+  animation:heroFadeIn 2s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes heroFadeIn{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.hero-eyebrow{
+  font-size:10px;letter-spacing:0.24em;text-transform:uppercase;
+  color:rgba(255,255,255,0.45);margin-bottom:22px;
+  animation:heroFadeIn 2s 0.2s cubic-bezier(.4,0,.2,1) both;
+}
+.hero-name{
+  font-family:var(--serif);
+  font-size:clamp(52px,10vw,96px);
+  font-weight:300;line-height:0.92;
+  letter-spacing:-0.02em;color:#faf9f7;
+  animation:heroFadeIn 2s 0.35s cubic-bezier(.4,0,.2,1) both;
+}
+.hero-name em{font-style:italic;opacity:0.6}
+.hero-tagline{
+  font-size:11px;letter-spacing:0.14em;text-transform:uppercase;
+  color:rgba(255,255,255,0.35);margin-top:22px;
+  animation:heroFadeIn 2s 0.5s cubic-bezier(.4,0,.2,1) both;
+}
+
+.enter-btn{
+  margin-top:48px;
+  padding:14px 36px;
+  border-radius:100px;
+  border:0.5px solid rgba(255,255,255,0.4);
+  background:rgba(255,255,255,0.08);
+  color:#faf9f7;
+  font-family:var(--sans);
+  font-size:11px;letter-spacing:0.16em;text-transform:uppercase;
+  cursor:pointer;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  transition:background 0.35s, border-color 0.35s, transform 0.2s, padding 0.35s;
+  animation:heroFadeIn 2s 0.7s cubic-bezier(.4,0,.2,1) both;
+  display:flex;align-items:center;gap:10px;
+}
+.enter-btn:hover{
+  background:rgba(255,255,255,0.16);
+  border-color:rgba(255,255,255,0.7);
+  padding:14px 44px;
+}
+.enter-btn:active{transform:scale(0.97)}
+.enter-arrow{
+  display:inline-block;
+  transition:transform 0.3s;
+  font-size:13px;opacity:0.7;
+}
+.enter-btn:hover .enter-arrow{transform:translateX(4px)}
+
+.hero-location{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  z-index:2;
+  font-size:10px;letter-spacing:0.16em;text-transform:uppercase;
+  color:rgba(255,255,255,0.22);
+  animation:heroFadeIn 2s 1s cubic-bezier(.4,0,.2,1) both;
+  white-space:nowrap;
+}
+
+/* ── SITE ── */
+#site{
+  display:none;opacity:0;
+  background:var(--bg);
+  animation:siteFadeIn 0.8s cubic-bezier(.4,0,.2,1) forwards;
+}
+#site.show{display:block}
+#site.visible{opacity:1}
+@keyframes siteFadeIn{
+  from{opacity:0}to{opacity:1}
+}
+
+/* ── NAV ── */
+.nav{
+  position:sticky;top:0;z-index:100;
+  height:var(--nav-h);
+  background:rgba(240,238,235,0.92);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:0.5px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;
+}
+.nav-logo{
+  font-family:var(--serif);font-size:16px;font-weight:300;
+  color:var(--black);cursor:pointer;letter-spacing:0.01em;
+}
+.nav-links{display:flex;gap:28px;list-style:none}
+.nav-links a{
+  font-size:11px;letter-spacing:0.12em;text-transform:uppercase;
+  color:var(--mid);cursor:pointer;transition:color 0.2s;
+  text-decoration:none;padding-bottom:2px;
+  border-bottom:0.5px solid transparent;
+  transition:color 0.2s, border-color 0.2s;
+}
+.nav-links a:hover{color:var(--black)}
+.nav-links a.active{color:var(--black);border-bottom-color:var(--black)}
+
+/* mobile nav */
+.nav-hamburger{
+  display:none;
+  flex-direction:column;gap:5px;cursor:pointer;padding:4px;
+}
+.nav-hamburger span{
+  width:22px;height:1px;background:var(--black);
+  transition:all 0.3s;display:block;
+}
+
+/* ── SECTIONS ── */
+.sec{display:none}
+.sec.active{display:block}
+
+/* ── PORTFOLIO ── */
+.featured{
+  display:grid;grid-template-columns:55% 45%;
+  min-height:500px;
+  border-bottom:0.5px solid var(--border);
+}
+.featured-img{
+  background:var(--bg3);
+  display:flex;align-items:center;justify-content:center;
+  min-height:460px;overflow:hidden;
+}
+.featured-img img{width:100%;height:100%;object-fit:cover}
+.featured-img-ph{
+  font-family:var(--serif);font-style:italic;
+  font-size:13px;color:var(--mid);
+}
+.featured-body{
+  padding:48px 44px;
+  display:flex;flex-direction:column;justify-content:space-between;
+  border-left:0.5px solid var(--border);
+  background:var(--white);
+}
+.featured-label{
+  font-size:10px;letter-spacing:0.16em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:14px;
+}
+.featured-title{
+  font-family:var(--serif);
+  font-size:clamp(36px,4vw,56px);
+  font-weight:300;line-height:1.0;
+  letter-spacing:-0.01em;
+}
+.featured-title em{font-style:italic;color:var(--mid)}
+.featured-desc{
+  font-size:13px;color:var(--ink);line-height:1.85;
+  margin-top:18px;max-width:320px;
+}
+.featured-meta{
+  font-size:10px;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--mid);padding-top:20px;border-top:0.5px solid var(--border);
+}
+
+.grid-head{
+  padding:32px 40px 20px;
+  display:flex;align-items:baseline;justify-content:space-between;
+  border-bottom:0.5px solid var(--border);
+}
+.grid-head h2{
+  font-family:var(--serif);font-size:20px;font-weight:300;
+}
+.grid-head span{font-size:11px;color:var(--mid);letter-spacing:0.08em;text-transform:uppercase}
+
+.proj-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.proj-card{
+  border-right:0.5px solid var(--border);
+  border-bottom:0.5px solid var(--border);
+  cursor:pointer;overflow:hidden;
+  transition:background 0.2s;
+  background:var(--white);
+}
+.proj-card:nth-child(3n){border-right:none}
+.proj-card:hover{background:var(--bg)}
+.proj-thumb{
+  width:100%;aspect-ratio:3/2;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;position:relative;
+}
+.proj-thumb img{width:100%;height:100%;object-fit:cover;transition:transform 0.5s ease}
+.proj-card:hover .proj-thumb img{transform:scale(1.04)}
+.proj-thumb-ph{
+  font-family:var(--serif);font-style:italic;font-size:12px;color:var(--mid);
+}
+.p1{background:#e2dfd9}.p2{background:#d9d6cf}.p3{background:#dedad3}
+.p4{background:#e6e3dd}.p5{background:#ddd9d2}.p6{background:#e4e0d9}
+.p7{background:#dbd8d1}.p8{background:#e0ddd6}
+.proj-info{padding:16px 20px 20px;background:var(--white)}
+.proj-year{font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--mid);margin-bottom:3px}
+.proj-name{font-family:var(--serif);font-size:19px;font-weight:300;margin-bottom:4px}
+.proj-tag{font-size:11px;color:var(--mid)}
+
+/* ── ABOUT ── */
+.about-wrap{display:grid;grid-template-columns:1fr 1fr}
+.about-l{
+  padding:64px 44px;
+  border-right:0.5px solid var(--border);
+  background:var(--white);
+}
+.about-l h1{
+  font-family:var(--serif);
+  font-size:clamp(38px,4vw,58px);
+  font-weight:300;line-height:1.0;margin-bottom:6px;
+}
+.about-l h1 em{font-style:italic;color:var(--mid)}
+.about-sub{
+  font-size:10px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--mid);margin-bottom:40px;
+}
+.about-body{font-size:13px;color:var(--ink);line-height:1.9;max-width:400px}
+.about-body p{margin-bottom:18px}
+.about-r{padding:64px 44px;background:var(--bg)}
+.a-lbl{
+  font-size:10px;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--mid);padding-bottom:10px;
+  border-bottom:0.5px solid var(--border);margin-bottom:14px;
+}
+.a-list{list-style:none;margin-bottom:36px}
+.a-list li{
+  font-size:13px;color:var(--ink);padding:9px 0;
+  border-bottom:0.5px solid var(--border);
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+}
+.yr{font-size:11px;color:var(--mid);white-space:nowrap}
+.c-link{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:11px 0;border-bottom:0.5px solid var(--border);
+  font-size:13px;color:var(--ink);text-decoration:none;
+  transition:color 0.2s;cursor:pointer;
+}
+.c-link:hover{color:var(--black)}
+.c-link::after{content:'↗';font-size:11px;color:var(--mid)}
+
+/* ── FOOTER ── */
+.site-footer{
+  padding:20px 40px;border-top:0.5px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  background:var(--bg);
+}
+.site-footer span{font-size:11px;color:var(--mid);letter-spacing:0.05em}
+
+/* ── COMMERCIAL ── */
+.comm-grid{display:grid;grid-template-columns:1fr 1fr}
+.comm-card{
+  padding:44px;
+  border-right:0.5px solid var(--border);
+  border-bottom:0.5px solid var(--border);
+  background:var(--white);
+  transition:background 0.2s;cursor:default;
+}
+.comm-card:nth-child(2n){border-right:none}
+.comm-card:hover{background:var(--bg)}
+.comm-line{width:24px;height:0.5px;background:var(--black);margin-bottom:22px}
+.comm-title{font-family:var(--serif);font-size:22px;font-weight:300;margin-bottom:10px}
+.comm-desc{font-size:13px;color:var(--ink);line-height:1.8}
+
+/* ── MOBILE DRAWER ── */
+.mobile-menu{
+  display:none;
+  position:fixed;inset:0;z-index:200;
+  background:rgba(17,17,16,0.96);
+  flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:8px;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  font-family:var(--serif);font-size:36px;font-weight:300;
+  color:rgba(250,249,247,0.85);text-decoration:none;cursor:pointer;
+  padding:8px 0;letter-spacing:-0.01em;
+  transition:color 0.2s;
+}
+.mobile-menu a:hover{color:#faf9f7}
+.mobile-close{
+  position:absolute;top:20px;right:24px;
+  font-size:20px;color:rgba(255,255,255,0.4);cursor:pointer;
+  background:none;border:none;
+}
+
+/* ── MOBILE ── */
+@media(max-width:680px){
+  .nav{padding:0 20px}
+  .nav-links{display:none}
+  .nav-hamburger{display:flex}
+
+  #landing .hero-name{font-size:clamp(44px,14vw,72px)}
+
+  .featured{grid-template-columns:1fr;min-height:auto}
+  .featured-img{min-height:280px}
+  .featured-body{padding:28px 20px;border-left:none;border-top:0.5px solid var(--border)}
+  .featured-desc{max-width:100%}
+
+  .proj-grid{grid-template-columns:repeat(2,1fr)}
+  .proj-card:nth-child(3n){border-right:0.5px solid var(--border)}
+  .proj-card:nth-child(2n){border-right:none}
+
+  .grid-head{padding:24px 20px 16px}
+  .grid-head h2{font-size:18px}
+
+  .about-wrap{grid-template-columns:1fr}
+  .about-l{padding:40px 20px;border-right:none;border-bottom:0.5px solid var(--border)}
+  .about-r{padding:36px 20px}
+
+  .comm-grid{grid-template-columns:1fr}
+  .comm-card{padding:28px 20px;border-right:none}
+  .comm-card:nth-child(2n){border-right:none}
+
+  .site-footer{padding:16px 20px;flex-direction:column;gap:4px;text-align:center}
+}
+</style>
+
+<div id="landing">
+  <div class="hero-bg">
+    <div class="hero-bg-placeholder">
+      <span>La tua foto migliore va qui</span>
+      <code>img src="foto/hero.jpg"</code>
+    </div>
+  </div>
+  <div class="hero-vignette"></div>
+  <div class="hero-bottom-fade"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Photography &nbsp;·&nbsp; Naples &nbsp;·&nbsp; Worldwide</p>
+    <h1 class="hero-name">Paolo Scotto<br><em>di Vettimo</em></h1>
+    <p class="hero-tagline">Documentary &nbsp;·&nbsp; Fashion &nbsp;·&nbsp; Reportage</p>
+    <button class="enter-btn" onclick="enterSite()">
+      Enter my portfolio <span class="enter-arrow">→</span>
+    </button>
+  </div>
+  <p class="hero-location">Based in Naples &nbsp;·&nbsp; Available worldwide</p>
+</div>
+
+<div id="site">
+  <nav class="nav">
+    <span class="nav-logo" onclick="goSec('portfolio')">Paolo Scotto di Vettimo</span>
+    <ul class="nav-links">
+      <li><a onclick="goSec('portfolio')" id="n-portfolio" class="active">Portfolio</a></li>
+      <li><a onclick="goSec('reportage')" id="n-reportage">Reportage</a></li>
+      <li><a onclick="goSec('commercial')" id="n-commercial">Commercial</a></li>
+      <li><a onclick="goSec('about')" id="n-about">About</a></li>
+    </ul>
+    <div class="nav-hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <button class="mobile-close" onclick="toggleMenu()">✕</button>
+    <a onclick="goSec('portfolio');toggleMenu()">Portfolio</a>
+    <a onclick="goSec('reportage');toggleMenu()">Reportage</a>
+    <a onclick="goSec('commercial');toggleMenu()">Commercial</a>
+    <a onclick="goSec('about');toggleMenu()">About</a>
+  </div>
+
+  <div class="sec active" id="sec-portfolio">
+    <div class="featured">
+      <div class="featured-img p1">
+        <span class="featured-img-ph">Cover Aethereal</span>
+      </div>
+      <div class="featured-body">
+        <div>
+          <div class="featured-label">Featured &nbsp;·&nbsp; 2026</div>
+          <div class="featured-title">Aethereal<br><em>2026</em></div>
+          <div class="featured-desc">A personal project exploring identity through light and form — fashion aesthetics rooted in a documentary soul.</div>
+        </div>
+        <div class="featured-meta">Personal project &nbsp;·&nbsp; Fashion &nbsp;·&nbsp; Naples</div>
+      </div>
+    </div>
+    <div class="grid-head">
+      <h2>All Editorial Projects</h2>
+      <span>3 series</span>
+    </div>
+    <div class="proj-grid" id="ed-grid"></div>
+    <div class="site-footer">
+      <span>© 2026 Paolo Scotto di Vettimo</span>
+      <span>Editorial & Portraits</span>
+    </div>
+  </div>
+
+  <div class="sec" id="sec-reportage">
+    <div class="grid-head" style="padding-top:40px">
+      <h2>Reportage</h2>
+      <span>8 series</span>
+    </div>
+    <div class="proj-grid" id="rep-grid"></div>
+    <div class="site-footer">
+      <span>© 2026 Paolo Scotto di Vettimo</span>
+      <span>Reportage</span>
+    </div>
+  </div>
+
+  <div class="sec" id="sec-commercial">
+    <div class="grid-head" style="padding-top:40px">
+      <h2>Commercial</h2>
+      <span>Available for commissions worldwide</span>
+    </div>
+    <div class="comm-grid">
+      <div class="comm-card"><div class="comm-line"></div><div class="comm-title">Brand & Product</div><div class="comm-desc">Visual identity photography for brands. Lookbooks, campaigns, and commercial content with a natural-light documentary approach.</div></div>
+      <div class="comm-card"><div class="comm-line"></div><div class="comm-title">Portrait & Corporate</div><div class="comm-desc">Professional portraits for executives and personal branding. Honest documentary-style images that communicate identity.</div></div>
+      <div class="comm-card"><div class="comm-line"></div><div class="comm-title">Editorial & Fashion</div><div class="comm-desc">Editorial production for magazines and fashion clients. Documentary visual language applied to fashion.</div></div>
+      <div class="comm-card"><div class="comm-line"></div><div class="comm-title">Event & Reportage</div><div class="comm-desc">Documentary coverage of events, launches, and gatherings. Candid high-quality images capturing the energy of the moment.</div></div>
+    </div>
+    <div class="site-footer">
+      <span>© 2026 Paolo Scotto di Vettimo</span>
+      <span>info@paoloscotto.it</span>
+    </div>
+  </div>
+
+  <div class="sec" id="sec-about">
+    <div class="about-wrap">
+      <div class="about-l">
+        <h1>Paolo Scotto<br><em>di Vettimo</em></h1>
+        <p class="about-sub">Photographer &nbsp;·&nbsp; Naples &nbsp;·&nbsp; b. 2002</p>
+        <div class="about-body">
+          <p>I am a photographer working at the intersection of documentary photography and fashion. My practice is rooted in the street — in the observation of places, people, and the textures of everyday life.</p>
+          <p>I am drawn to the unguarded moment: the gesture that reveals something true about a person, the light that defines a place without declaring it. In fashion, I see the same potential — clothing as document, the body as landscape.</p>
+          <p>Currently based in Naples, pursuing a Master in Fashion Photography at IED Milan.</p>
+        </div>
+      </div>
+      <div class="about-r">
+        <div class="a-lbl">Recognition</div>
+        <ul class="a-list">
+          <li><span>Winner — Microracconti Urbani, "Diario Metropolitano"</span><span class="yr">2025</span></li>
+          <li><span>International street photography exhibitions</span><span class="yr">2024–25</span></li>
+          <li><span>UK gallery presentations</span><span class="yr">2024</span></li>
+        </ul>
+        <div class="a-lbl">Education</div>
+        <ul class="a-list">
+          <li><span>Master in Fashion Photography — IED Milan</span><span class="yr">2026</span></li>
+        </ul>
+        <div class="a-lbl">Contact</div>
+        <a class="c-link" href="mailto:info@paoloscotto.it">info@paoloscotto.it</a>
+        <a class="c-link" href="https://instagram.com/paoloscottodv" target="_blank">Instagram — @paoloscottodv</a>
+        <a class="c-link" href="https://tiktok.com/@paoloscotto" target="_blank">TikTok — @paoloscotto</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const ED=[
+  {n:"PUNK-TURE",y:"2026",t:"Fashion editorial",c:"p2"},
+  {n:"Neon Therapy",y:"2026",t:"Fashion editorial",c:"p3"},
+];
+const REP=[
+  {n:"I Volti di Piazza Vittorio",y:"2026",t:"Urban portraits",c:"p4"},
+  {n:"iPhone Portraits",y:"2026",t:"Mobile photography",c:"p5"},
+  {n:"Diario Metropolitano",y:"2025",t:"Street · Winner 2025",c:"p6"},
+  {n:"Pescatori all'alba",y:"2026",t:"Documentary",c:"p7"},
+  {n:"Napoli",y:"2025",t:"Urban reportage",c:"p1"},
+  {n:"Scudetto",y:"2025",t:"Sports reportage",c:"p2"},
+  {n:"Napoli B&W",y:"2025",t:"Urban reportage",c:"p3"},
+  {n:"Asia Stories",y:"2025",t:"Travel documentary",c:"p8"},
+];
+
+function grid(id,data){
+  document.getElementById(id).innerHTML=data.map(p=>`
+    <div class="proj-card">
+      <div class="proj-thumb ${p.c}">
+        ${p.img?`<img src="${p.img}" alt="${p.n}">`:`<span class="proj-thumb-ph">${p.n}</span>`}
+      </div>
+      <div class="proj-info">
+        <div class="proj-year">${p.y}</div>
+        <div class="proj-name">${p.n}</div>
+        <div class="proj-tag">${p.t}</div>
+      </div>
+    </div>`).join('');
+}
+grid('ed-grid',ED);
+grid('rep-grid',REP);
+
+function enterSite(){
+  const l=document.getElementById('landing');
+  const s=document.getElementById('site');
+  l.classList.add('exit');
+  setTimeout(()=>{
+    l.style.display='none';
+    s.classList.add('show');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('visible')));
+    window.scrollTo(0,0);
+  },950);
+}
+
+function goSec(id){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  const el=document.getElementById('n-'+id);
+  if(el) el.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function toggleMenu(){
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+</script>
